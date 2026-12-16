@@ -383,6 +383,64 @@ issue_1317_strict: {
     expect_stdout: "1"
 }
 
+issue_1829: {
+    options = {
+        if_return: true,
+    }
+    input: {
+        "use strict";
+        !function(a) {
+            if (a) return;
+            class Foo {}
+            function g() {
+                return new Foo();
+            }
+            console.log(g() instanceof Foo);
+        }();
+    }
+    expect: {
+        "use strict";
+        !function(a) {
+            if (a) return;
+            class Foo {}
+            function g() {
+                return new Foo();
+            }
+            console.log(g() instanceof Foo);
+        }();
+    }
+    expect_stdout: "true"
+}
+
+issue_1829_continue: {
+    options = {
+        if_return: true,
+    }
+    input: {
+        "use strict";
+        for (var i = 0; i < 2; i++) {
+            if (!i) continue;
+            class Foo {}
+            function g() {
+                return new Foo();
+            }
+            console.log(g() instanceof Foo);
+        }
+    }
+    expect: {
+        "use strict";
+        for (var i = 0; i < 2; i++) {
+            if (!i) continue;
+            class Foo {}
+            function g() {
+                return new Foo();
+            }
+            console.log(g() instanceof Foo);
+        }
+    }
+    expect_stdout: "true"
+}
+
 if_var_return: {
     options = {
         conditionals: true,
